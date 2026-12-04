@@ -2,8 +2,9 @@
 
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { Bell, Search, ArrowRight } from "lucide-react";
+import { Search, ArrowRight } from "lucide-react";
 import { ConnectButton } from "@rainbow-me/rainbowkit";
+import NotificationBell from "./NotificationBell";
 
 export default function Navbar() {
   const router = useRouter();
@@ -72,18 +73,8 @@ export default function Navbar() {
 
         {/* RIGHT - NOTIFICATIONS AND WALLET */}
         <div className="flex min-w-0 items-center gap-2 sm:gap-3">
-          {/* NOTIFICATION BUTTON */}
-          <button
-            type="button"
-            aria-label="Notifications"
-            className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-zinc-300 transition-all hover:border-lime-500/40 hover:bg-white/10 hover:text-white sm:h-11 sm:w-11"
-          >
-            <Bell size={18} />
-
-            <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-lime-400 text-[10px] font-extrabold text-black">
-              1
-            </span>
-          </button>
+          {/* FUNCTIONAL NOTIFICATION SYSTEM */}
+          <NotificationBell />
 
           {/* CONNECT WALLET */}
           <ConnectButton.Custom>
